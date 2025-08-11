@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Form</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><h1>Admin Form</h1></header>
+  <form action="/getAdmin" method="GET">
+    <label>Admin ID: <input type="text" name="adminID" required /></label><br/>
+    <label>First Name: <input type="text" name="firstName" required /></label><br/>
+    <label>Last Name: <input type="text" name="lastName" required /></label><br/>
+    <label>Department: <input type="text" name="department" required /></label><br/>
+    <button type="submit">Submit</button>
+  </form>
+  <a href="/">Back to Home</a>
+</body>
+</html>
