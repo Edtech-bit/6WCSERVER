@@ -1,13 +1,16 @@
 import express from 'express';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import bodyParser from 'body-parser';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-
+const urlEncoderParser = bodyParser.urlencoded({extended: false});
 const app = express();
-app.use(express.static('public'));
 
+
+app.use(express.json());
+app.use(express.static('public'));
 
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/pages/home.html');
@@ -19,9 +22,10 @@ app.get('/adminForm', (req, res) => {
   res.sendFile(__dirname + '/pages/adminForm.html');
 });
 
-app.get('/getStudent', (req, res) => {
-  const { studentID, firstName, lastName, section } = req.query;
+app.post('/postStudent', urlEncoderParser, (req, res) => {
+  const { studentID, firstName, lastName, section } = req.body;
   if (studentID && firstName && lastName && section) {
+    console.log('Student data received:', req.body); 
     res.send(`
       <h2>Student Info</h2>
       <p>ID: ${studentID}</p>
@@ -29,13 +33,14 @@ app.get('/getStudent', (req, res) => {
       <p>Section: ${section}</p>
     `);
   } else {
-    res.status(400).send('missing student info');
+    res.status(400).send('Missing student info');
   }
 });
 
-app.get('/getAdmin', (req, res) => {
-  const { adminID, firstName, lastName, department } = req.query;
+app.post('/postAdmin', urlEncoderParser, (req, res) => {
+  const { adminID, firstName, lastName, department } = req.body;
   if (adminID && firstName && lastName && department) {
+    console.log('Admin data received:', req.body);
     res.send(`
       <h2>Admin Info</h2>
       <p>ID: ${adminID}</p>
@@ -43,7 +48,7 @@ app.get('/getAdmin', (req, res) => {
       <p>Department: ${department}</p>
     `);
   } else {
-    res.status(400).send('missing admin info');
+    res.status(400).send('Missing admin info');
   }
 });
 
