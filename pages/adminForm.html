@@ -7,11 +7,12 @@
 </head>
 <body>
   <header><h1>Admin Form</h1></header>
-  <form action="/postAdmin" method="POST">
+  <form action="/postAdmin" method="POST" enctype="multipart/form-data">
     <label>Admin ID: <input type="text" name="adminID" required /></label><br/>
     <label>First Name: <input type="text" name="firstName" required /></label><br/>
     <label>Last Name: <input type="text" name="lastName" required /></label><br/>
     <label>Department: <input type="text" name="department" required /></label><br/>
+    <label>Upload File: <input type="file" name="file" /></label><br/>
     <button type="submit">Submit</button>
   </form>
   <a href="/">Back to Home</a>
